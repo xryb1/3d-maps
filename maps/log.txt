@@ -1,0 +1,13 @@
+# Project Log - 2026-03-28
+
+2026-03-28 (Session 9):
+- Move "Terminal Authorization" link to top-right of the map view.
+- Upgrade styling for better visibility and premium feel.
+
+2026-03-28 (Session 10):
+- Issue: "Terminal Auth" button was not clickable.
+- Root Cause: `#markers-canvas` was covering the top-right corner because it was after the button in the DOM.
+- Fix:
+  - Reordered DOM elements: Moved Admin link after `#markers-canvas`.
+  - Added explicit `z-[100]` to the link and `z-[50]` to the canvas.
+  - Added `pointer-events-auto` to the anchor tag.
